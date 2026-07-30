@@ -27,22 +27,13 @@ from qgis.core import (
     QgsProject, QgsVectorLayer, QgsFeatureRequest, QgsMessageLog, Qgis
 )
 
-# On PyQt6/Qt6 QMessageBox enums are "scoped"
-# (QMessageBox.StandardButton.Yes instead of QMessageBox.Yes). We try the
-# scoped form first and fall back to the classic one if unavailable, so the
-# plugin works on both Qt5 and Qt6.
-try:
-    _MB_YES = QMessageBox.StandardButton.Yes
-    _MB_NO = QMessageBox.StandardButton.No
-except AttributeError:
-    _MB_YES = QMessageBox.Yes
-    _MB_NO = QMessageBox.No
-
-# Same scoping caveat as above, this time for QGIS's own enums.
-try:
-    _MSG_WARNING = Qgis.MessageLevel.Warning
-except AttributeError:
-    _MSG_WARNING = Qgis.Warning
+# qgisMinimumVersion (3.28) already implies a PyQt/Qgis version whose
+# bindings expose the "scoped" enum form (QMessageBox.StandardButton.Yes,
+# Qgis.MessageLevel.Warning), which is also the only form still available
+# on PyQt6/Qt6 builds.
+_MB_YES = QMessageBox.StandardButton.Yes
+_MB_NO = QMessageBox.StandardButton.No
+_MSG_WARNING = Qgis.MessageLevel.Warning
 
 _LOG_TAG = "QReplace"
 

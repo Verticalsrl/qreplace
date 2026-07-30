@@ -30,28 +30,14 @@ from qgis.core import QgsMessageLog, Qgis, QgsVectorLayer
 
 from .find_replace_dialog import FindReplaceDialog
 
-# On PyQt6/Qt6 many enums are "scoped" (e.g. Qt.ShortcutContext.ApplicationShortcut
-# instead of Qt.ApplicationShortcut, QEvent.Type.Show instead of QEvent.Show).
-# Here we try the scoped form (Qt6) first and fall back to the unscoped one
-# (Qt5) if it isn't available, so the plugin works on both versions.
-try:
-    _SHORTCUT_CONTEXT_APPLICATION = Qt.ShortcutContext.ApplicationShortcut
-except AttributeError:
-    _SHORTCUT_CONTEXT_APPLICATION = Qt.ApplicationShortcut
-
-try:
-    _EVENT_TYPE_SHOW = QEvent.Type.Show
-except AttributeError:
-    _EVENT_TYPE_SHOW = QEvent.Show
-
-# QGIS's own enums (not just Qt's) have also been "scoped" from a certain
-# version onward: same safe-guard treatment.
-try:
-    _MSG_INFO = Qgis.MessageLevel.Info
-    _MSG_WARNING = Qgis.MessageLevel.Warning
-except AttributeError:
-    _MSG_INFO = Qgis.Info
-    _MSG_WARNING = Qgis.Warning
+# qgisMinimumVersion (3.28) already implies a PyQt/Qgis version whose
+# bindings expose the "scoped" enum form (e.g. Qt.ShortcutContext.
+# ApplicationShortcut, QEvent.Type.Show, Qgis.MessageLevel.Info), which is
+# also the only form still available on PyQt6/Qt6 builds.
+_SHORTCUT_CONTEXT_APPLICATION = Qt.ShortcutContext.ApplicationShortcut
+_EVENT_TYPE_SHOW = QEvent.Type.Show
+_MSG_INFO = Qgis.MessageLevel.Info
+_MSG_WARNING = Qgis.MessageLevel.Warning
 
 _LOG_TAG = "QReplace"
 
