@@ -143,8 +143,12 @@ class FindReplacePlugin:
                         if toolbar is not None:
                             toolbar.removeAction(action)
                         action.deleteLater()
-            except RuntimeError:
-                pass  # the underlying C++ widget has already been destroyed
+            except RuntimeError as exc:
+                QgsMessageLog.logMessage(
+                    f"Skipped cleanup of an already-destroyed attribute "
+                    f"table widget: {exc}",
+                    _LOG_TAG, _MSG_WARNING,
+                )
 
         if self.dialog is not None:
             self.dialog.close()

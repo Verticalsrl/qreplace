@@ -23,7 +23,9 @@ from qgis.PyQt.QtWidgets import (
     QComboBox, QCheckBox, QPushButton, QMessageBox
 )
 
-from qgis.core import QgsProject, QgsVectorLayer, QgsFeatureRequest
+from qgis.core import (
+    QgsProject, QgsVectorLayer, QgsFeatureRequest, QgsMessageLog, Qgis
+)
 
 # On PyQt6/Qt6 QMessageBox enums are "scoped"
 # (QMessageBox.StandardButton.Yes instead of QMessageBox.Yes). We try the
@@ -35,6 +37,14 @@ try:
 except AttributeError:
     _MB_YES = QMessageBox.Yes
     _MB_NO = QMessageBox.No
+
+# Same scoping caveat as above, this time for QGIS's own enums.
+try:
+    _MSG_WARNING = Qgis.MessageLevel.Warning
+except AttributeError:
+    _MSG_WARNING = Qgis.Warning
+
+_LOG_TAG = "QReplace"
 
 
 class FindReplaceDialog(QDialog):
@@ -282,8 +292,12 @@ class FindReplaceDialog(QDialog):
         try:
             from qgis.utils import iface
             iface.showAttributeTable(self._layer)
-        except Exception:
-            pass
+        except Exception as exc:
+            QgsMessageLog.logMessage(
+                f"Could not open the attribute table for layer "
+                f"«{self._layer.name()}»: {exc}",
+                _LOG_TAG, _MSG_WARNING,
+            )
 
     def _select_feature(self, fid):
         self._layer.removeSelection()
@@ -291,8 +305,12 @@ class FindReplaceDialog(QDialog):
         try:
             from qgis.utils import iface
             iface.mapCanvas().zoomToFeatureIds(self._layer, [fid])
-        except Exception:
-            pass
+        except Exception as exc:
+            QgsMessageLog.logMessage(
+                f"Could not zoom to feature {fid} on layer "
+                f"«{self._layer.name()}»: {exc}",
+                _LOG_TAG, _MSG_WARNING,
+            )
 
     def _validate_selection(self):
         if not self._layer:
