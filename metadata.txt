@@ -1,0 +1,17 @@
+[general]
+name=QReplace
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=Find and replace values in vector layer attribute fields, spreadsheet-style (Excel/OpenOffice). Triggered with Ctrl+F from the attribute table, or from the Vector menu/toolbar by picking a layer and field.
+version=1.2.0
+author=Andrea Mocco - Vertical Srl
+email=info@vertical-srl.it
+about=Plugin for finding and replacing text in vector layer attribute fields. If launched with Ctrl+F while a layer's attribute table is open and active, it automatically preselects that layer (and, if possible, the current field/column). If launched from the Vector menu or the toolbar, it asks you to pick a layer and field. Supports match case, whole word, regular expressions, "all features" or "selected only" scope, Find Next, Replace and Replace All. Not to be confused with the existing "Field find/replace" plugin (right-click in the attribute table, based on the field calculator's regex_replace): QReplace works from the toolbar/Vector menu/Ctrl+F, with a step-by-step Find Next preview as well as Replace All.
+tracker=
+repository=
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+tags=qreplace,find,replace,attribute,editing,search,text
