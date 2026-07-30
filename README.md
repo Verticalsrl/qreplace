@@ -128,3 +128,9 @@ Ctrl+F or the Vector menu are still available.
 
 Tested for QGIS ≥ 3.28, compatible with both PyQt5-based and PyQt6-based
 (Qt6) builds.
+
+## License
+
+This plugin is free software, licensed under the GNU General Public
+License v2.0 or later (GPL-2.0-or-later). See the [LICENSE](LICENSE) file
+for the full text.
